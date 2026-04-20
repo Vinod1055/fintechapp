@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow — Modern Fintech Platform</title>
+  <meta name="description" content="FinFlow is a modern fintech platform for payments, analytics, and smarter money management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #081120;
+      --bg-soft: #0f1b33;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #eaf1ff;
+      --muted: #a7b4d0;
+      --primary: #4f8cff;
+      --secondary: #20d6b5;
+      --accent: #7d5cff;
+      --warning: #ffd166;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(79, 140, 255, 0.18), transparent 25%),
+        radial-gradient(circle at 90% 10%, rgba(32, 214, 181, 0.14), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(125, 92, 255, 0.18), transparent 30%),
+        linear-gradient(180deg, #07101d 0%, #0a1529 50%, #09111d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d9e7ff;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 16, 29, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 25px rgba(79, 140, 255, 0.35);
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      box-shadow: 0 18px 35px rgba(79, 140, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 45px rgba(79, 140, 255, 0.32);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.7rem, 6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 1rem 0 1.2rem;
+      max-width: 12ch;
+    }
+
+    .hero-copy p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.8rem 0 1.6rem;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .metric {
+      min-width: 150px;
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 1.2rem;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -35% auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(79, 140, 255, 0.25), transparent 60%);
+      pointer-events: none;
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(6, 12, 24, 0.45);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .balance strong {
+      display: block;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .balance span,
+    .chip small,
+    .mini-card p,
+    .feature p,
+    .section-copy p,
+    .faq-item p,
+    footer p {
+      color: var(--muted);
+    }
+
+    .chip {
+      padding: 0.7rem 0.9rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-width: 130px;
+    }
+
+    .chip strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .chart {
+      padding: 1.2rem;
+      border-radius: 22px;
+      background: rgba(6, 12, 24, 0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .bars {
+      height: 200px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 16px 16px 6px 6px;
+      background: linear-gradient(180deg, rgba(32, 214, 181, 0.95), rgba(79, 140, 255, 0.45));
+      position: relative;
+      min-height: 28px;
+    }
+
+    .bar:nth-child(2n) {
+      background: linear-gradient(180deg, rgba(79, 140, 255, 0.95), rgba(125, 92, 255, 0.45));
+    }
+
+    .bar span {
+      position: absolute;
+      bottom: -1.8rem;
+      width: 100%;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .mini-card,
+    .feature,
+    .testimonial,
+    .faq-item,
+    .cta {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+    }
+
+    .mini-card {
+      padding: 1rem;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 1.05rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+
+    .section-copy h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.7rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .feature {
+      padding: 1.35rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature:hover,
+    .testimonial:hover,
+    .faq-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(79, 140, 255, 0.22), rgba(32, 214, 181, 0.2));
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 1.25rem;
+    }
+
+    .feature h3,
+    .testimonial h3,
+    .faq-item h3,
+    .cta h2 {
+      margin-bottom: 0.6rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .step {
+      padding: 1.4rem;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .testimonial,
+    .faq-item {
+      padding: 1.35rem;
+    }
+
+    .quote {
+      font-size: 1rem;
+      color: #e7efff;
+      margin-bottom: 1rem;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      font-weight: 700;
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .cta {
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      background: linear-gradient(135deg, rgba(79, 140, 255, 0.16), rgba(32, 214, 181, 0.12));
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .feature-grid,
+      .steps,
+      .testimonials,
+      .faq {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .cta,
+      .footer-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+      .hero-copy h1 {
+        max-width: none;
+      }
+
+      .hero-actions,
+      .hero-metrics {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-mark">F</div>
+        <div>
+          <div>FinFlow</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#security">Security</a>
+        <a href="#testimonials">Customers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#">Log in</a>
+        <a class="btn btn-primary" href="#cta">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">⚡ Trusted by fast-growing finance teams</div>
+          <h1>Move money smarter with one modern fintech platform.</h1>
+          <p>
+            FinFlow helps startups, banks, and digital businesses streamline payments,
+            monitor risk, automate reconciliation, and unlock real-time financial insights.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cta">Start Free Trial</a>
+            <a class="btn btn-secondary" href="#features">See Platform</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>$12.8B+</strong>
+              <span>processed annually</span>
+            </div>
+            <div class="metric">
+              <strong>99.99%</strong>
+              <span>platform uptime</span>
+            </div>
+            <div class="metric">
+              <strong>180+</strong>
+              <span>countries supported</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Fintech dashboard preview">
+          <div class="dashboard">
+            <div class="dashboard-top">
+              <div class="balance">
+                <span>Total balance</span>
+                <strong>$248,920.40</strong>
+              </div>
+              <div class="chip">
+                <strong>+18.4%</strong>
+                <small>monthly growth</small>
+              </div>
+            </div>
+
+            <div class="chart">
+              <div class="pill">Revenue Overview</div>
+              <div class="bars">
+                <div class="bar" style="height: 45%;"><span>Jan</span></div>
+                <div class="bar" style="height: 58%;"><span>Feb</span></div>
+                <div class="bar" style="height: 52%;"><span>Mar</span></div>
+                <div class="bar" style="height: 72%;"><span>Apr</span></div>
+                <div class="bar" style="height: 76%;"><span>May</span></div>
+                <div class="bar" style="height: 90%;"><span>Jun</span></div>
+              </div>
+            </div>
+
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong>Instant payouts</strong>
+                <p>Trigger vendor, payroll, or customer disbursements in seconds.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Smart alerts</strong>
+                <p>Catch anomalies, failed transactions, and fraud signals faster.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Live reconciliation</strong>
+                <p>Match transactions automatically across accounts and ledgers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <div class="pill">Core Platform</div>
+            <h2>Built for payments, treasury, compliance, and growth.</h2>
+            <p>Everything your team needs to operate faster while keeping every transaction secure and visible.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">💳</div>
+            <h3>Unified Payments</h3>
+            <p>Accept cards, ACH, wallets, and bank transfers through one API and one clean dashboard.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Real-Time Analytics</h3>
+            <p>Track cash flow, settlement status, conversions, and account balances as events happen.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>Risk & Fraud Controls</h3>
+            <p>Layer rule-based checks, velocity monitoring, and anomaly scoring into every transaction.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔄</div>
+            <h3>Auto Reconciliation</h3>
+            <p>Sync your ledger, payouts, fees, and refunds automatically to reduce manual finance work.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🌍</div>
+            <h3>Global Reach</h3>
+            <p>Operate across markets with multi-currency wallets, local rails, and flexible settlement rules.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⚙️</div>
+            <h3>Developer Friendly</h3>
+            <p>Launch quickly using clean APIs, sandbox environments, and webhooks for mission-critical flows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <div class="pill">How It Works</div>
+            <h2>Launch in days, not quarters.</h2>
+            <p>FinFlow simplifies onboarding and lets teams start transacting with confidence from day one.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Connect your rails</h3>
+            <p>Integrate your payment methods, accounts, or banking partners through flexible APIs and prebuilt workflows.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Configure controls</h3>
+            <p>Set limits, define approval flows, automate reconciliation, and create smart fraud protection rules.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Scale with visibility</h3>
+            <p>Monitor business performance live with dashboards, alerts, exports, and audit-ready reporting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <div class="pill">Enterprise Security</div>
+            <h2>Designed with trust at the center.</h2>
+            <p>Protect operations with encrypted infrastructure, role-based access, and complete transaction traceability.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Data Encryption</h3>
+            <p>Secure sensitive data in transit and at rest with strong encryption standards and hardened architecture.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">👥</div>
+            <h3>Role-Based Access</h3>
+            <p>Give teams the exact permissions they need across finance, operations, and compliance functions.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🧾</div>
+            <h3>Audit Trails</h3>
+            <p>Maintain a clear history of approvals, transfers, refunds, and system actions across every workspace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <div class="pill">Customer Stories</div>
+            <h2>Teams use FinFlow to move faster and stay in control.</h2>
+            <p>From digital lenders to modern commerce platforms, operators rely on better financial infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="testimonials">
+          <article class="testimonial">
+            <h3>Saved hours every week</h3>
+            <p class="quote">“FinFlow gave us one source of truth for payments, settlement, and reconciliation. Our ops team finally has breathing room.”</p>
+            <div class="person">
+              <div class="avatar">AR</div>
+              <div>
+                <strong>Ava Reynolds</strong>
+                <p>VP Finance, NorthPeak</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <h3>Cleaner transaction visibility</h3>
+            <p class="quote">“The dashboard is intuitive, fast, and incredibly useful for tracking failed payments and cash movement in real time.”</p>
+            <div class="person">
+              <div class="avatar">JT</div>
+              <div>
+                <strong>Jon Tan</strong>
+                <p>COO, LedgerLoop</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <h3>Ready for scale</h3>
+            <p class="quote">“We launched across new regions without rebuilding our payment stack. The platform helped us scale with confidence.”</p>
+            <div class="person">
+              <div class="avatar">SM</div>
+              <div>
+                <strong>Sophia Miller</strong>
+                <p>Head of Growth, Klarion Pay</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <div class="pill">FAQ</div>
+            <h2>Questions decision-makers usually ask first.</h2>
+          </div>
+        </div>
+
+        <div class="faq">
+          <article class="faq-item">
+            <h3>Can this support multiple currencies?</h3>
+            <p>Yes. The platform is designed to manage cross-border flows, wallets, settlement logic, and reporting across currencies.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is it suitable for startups and enterprises?</h3>
+            <p>Yes. Small teams can launch quickly, while larger organizations can layer in workflows, approvals, and governance controls.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does it offer API access?</h3>
+            <p>Absolutely. Developers can integrate payments, reconciliation, reporting, and risk tooling through a modern API stack.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How fast is onboarding?</h3>
+            <p>Teams can typically start testing quickly in sandbox environments and move toward production with guided onboarding steps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <div class="pill">Start Building</div>
+            <h2>Modernize your financial stack with a faster, cleaner experience.</h2>
+            <p>Bring payments, insights, compliance, and cash operations into one powerful workspace.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#">Request Demo</a>
+            <a class="btn btn-secondary" href="#">Talk to Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <div class="logo">
+          <div class="logo-mark">F</div>
+          <div>FinFlow</div>
+        </div>
+        <p style="margin-top: 0.8rem;">© 2026 FinFlow. Built for modern financial operations.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">Developers</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
